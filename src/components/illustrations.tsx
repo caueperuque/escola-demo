@@ -68,9 +68,9 @@ const Rod = ({ n, x, y, unit, height }: { n: number; x: number; y: number; unit:
 export const HeroScene = () => {
   const tower = buildTower(8.6, 112, 470);
   return (
-    <svg viewBox="0 0 440 500" className="h-full w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 -16 440 536" className="h-full w-full" aria-hidden="true" focusable="false">
       {/* Tapete de trabalho */}
-      <rect x="18" y="440" width="410" height="44" rx="10" fill="var(--wood)" opacity="0.35" />
+      <rect x="18" y="440" width="410" height="66" rx="10" fill="var(--wood)" opacity="0.35" />
       {tower.map((cube, i) => (
         <CubeShape key={cube.size} {...cube} delay={120 + i * 90} />
       ))}
@@ -79,11 +79,11 @@ export const HeroScene = () => {
         const n = 10 - i;
         return <Rod key={n} n={n} x={196} y={458 - i * 15} unit={22.4} height={11} />;
       })}
-      {/* Barras de contas douradas */}
-      {[0, 1, 2].map((row) => (
-        <g key={row}>
+      {/* Barras de contas douradas, deitadas no tapete à frente das barras numéricas */}
+      {[0, 1, 2].map((bar) => (
+        <g key={bar}>
           {Array.from({ length: 10 }, (_, i) => (
-            <circle key={i} cx={262 + i * 9.5} cy={292 - row * 14} r={4.4} fill="var(--bead)" />
+            <circle key={i} cx={207 + bar * 72 + i * 6.6} cy={489} r={3.2} fill="var(--bead)" />
           ))}
         </g>
       ))}

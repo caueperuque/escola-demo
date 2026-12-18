@@ -1,3 +1,4 @@
+import { MobileCta } from "@/components/mobile-cta";
 import { Routine } from "@/components/routine";
 import { Groups, Hero, Method, Questions, Spaces } from "@/components/sections";
 import { SiteFooter } from "@/components/site-footer";
@@ -24,6 +25,7 @@ export default function Home() {
         <Visit />
       </main>
       <SiteFooter />
+      <MobileCta />
     </>
   );
 }

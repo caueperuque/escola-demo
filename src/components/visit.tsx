@@ -1,7 +1,7 @@
 "use client";
 
 import { AtSign, Check, Clock, MapPin, MessageCircle } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { buildWhatsAppUrl, groups, school } from "@/data/school";
 
@@ -63,9 +63,13 @@ const Chip = ({
 export const Visit = () => {
   const ids = useId();
   const [sentUrl, setSentUrl] = useState<string | null>(null);
+  // Para onde levar o foco depois de uma ação da pessoa; nunca ao abrir a página.
+  const [focusTarget, setFocusTarget] = useState<"done" | "form" | null>(null);
+  const doneRef = useRef<HTMLHeadingElement>(null);
   const {
     register,
     handleSubmit,
+    setFocus,
     formState: { errors },
   } = useForm<VisitForm>({
     mode: "onTouched",
@@ -75,8 +79,20 @@ export const Visit = () => {
   const onSubmit = (data: VisitForm) => {
     const url = buildWhatsAppUrl(buildMessage(data));
     setSentUrl(url);
+    setFocusTarget("done");
     window.open(url, "_blank", "noopener");
   };
+
+  // O cartão de confirmação é mais baixo que o formulário: traz para a tela e põe o foco nele.
+  // Ao voltar para o formulário, o foco vai para o primeiro campo.
+  useEffect(() => {
+    if (focusTarget === "done") {
+      doneRef.current?.scrollIntoView({ block: "center" });
+      doneRef.current?.focus({ preventScroll: true });
+    } else if (focusTarget === "form") {
+      setFocus("name");
+    }
+  }, [focusTarget, setFocus]);
 
   const err = (name: keyof VisitForm) => `${ids}-${name}-erro`;
 
@@ -123,10 +139,10 @@ export const Visit = () => {
               <dt>
                 <AtSign className="mt-3 size-5" aria-label="Instagram" />
               </dt>
-              <dd>
-                <a href={`https://instagram.com/${school.instagram}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                  @{school.instagram}
-                </a>
+              {/* Perfil fictício: sem link, para não levar a uma conta real de outra pessoa. */}
+              <dd className="pt-2.5">
+                <span className="font-semibold">@{school.instagram}</span>{" "}
+                <span className="opacity-80">(perfil de exemplo)</span>
               </dd>
             </div>
           </dl>
@@ -138,9 +154,12 @@ export const Visit = () => {
               <span className="flex size-14 items-center justify-center rounded-full bg-wash text-accent">
                 <Check className="size-7" aria-hidden="true" />
               </span>
-              <h3 className="display mt-6 text-[30px]">Mensagem pronta no WhatsApp</h3>
+              <h3 ref={doneRef} tabIndex={-1} className="display mt-6 rounded-lg text-[30px]">
+                Sua mensagem está pronta
+              </h3>
               <p className="mt-3 max-w-md text-[17px] leading-relaxed text-ink-soft">
-                É só enviar. A secretaria responde em horário comercial para confirmar o dia e o horário da visita.
+                Se o WhatsApp abriu, é só enviar. Se não abriu, toque no botão abaixo. A secretaria responde em
+                horário comercial para confirmar o dia e o horário da visita.
               </p>
               <a
                 href={sentUrl}
@@ -148,11 +167,14 @@ export const Visit = () => {
                 rel="noreferrer"
                 className="mt-8 flex h-12 items-center rounded-full bg-accent px-6 text-[16px] font-semibold text-accent-ink transition-opacity hover:opacity-90"
               >
-                Abrir o WhatsApp de novo
+                Abrir o WhatsApp
               </a>
               <button
                 type="button"
-                onClick={() => setSentUrl(null)}
+                onClick={() => {
+                  setSentUrl(null);
+                  setFocusTarget("form");
+                }}
                 className="mt-3 flex h-11 cursor-pointer items-center rounded-full px-2 text-[16px] font-semibold text-ink-soft underline underline-offset-4 hover:text-ink"
               >
                 Alterar os dados

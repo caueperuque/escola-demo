@@ -30,7 +30,7 @@ export const Hero = () => (
           Da Comunidade Infantil ao 5º ano, com turmas pequenas, ambientes preparados e educadoras formadas no método
           Montessori.
         </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div id="cta-topo" className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
             href="#visita"
             className="flex h-13 items-center justify-center rounded-full bg-accent px-7 text-[17px] font-semibold text-accent-ink transition-opacity hover:opacity-90"

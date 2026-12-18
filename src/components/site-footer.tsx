@@ -24,7 +24,7 @@ export const SiteFooter = () => (
             href="https://caue-peruque.vercel.app"
             target="_blank"
             rel="noreferrer"
-            className="inline-block py-3 font-medium text-ink underline underline-offset-4"
+            className="relative font-medium text-ink underline underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']"
           >
             BM Softwares
           </a>
