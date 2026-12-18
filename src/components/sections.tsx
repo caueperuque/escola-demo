@@ -27,7 +27,7 @@ export const Hero = () => (
           Aqui a criança aprende fazendo, no ritmo dela.
         </h1>
         <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-ink-soft sm:text-[20px]">
-          Da Comunidade Infantil ao 5º ano, com turmas pequenas, ambientes preparados e educadoras formadas no método
+          Dos primeiros meses aos 9 anos, com turmas pequenas, ambientes preparados e educadoras formadas no método
           Montessori.
         </p>
         <div id="cta-topo" className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -53,7 +53,7 @@ export const Hero = () => (
     <Container>
       <dl className="grid gap-y-5 border-t border-line pb-14 pt-8 sm:grid-cols-3 sm:gap-x-8 lg:pb-20">
         {[
-          ["Idades", "De 1 ano e meio a 10 anos"],
+          ["Idades", "Dos primeiros meses aos 9 anos"],
           ["Em cada ambiente", "Duas educadoras, turmas de até 24"],
           ["Períodos", "Manhã, tarde ou integral"],
         ].map(([term, value]) => (
@@ -81,7 +81,7 @@ const pillars = [
   {
     icon: "cubes",
     title: "Idades misturadas",
-    text: "Cada turma reúne três idades. Os menores aprendem observando os maiores, e os maiores firmam o que sabem ao ajudar.",
+    text: "Cada ambiente reúne crianças de idades diferentes. Os menores aprendem observando os maiores, e os maiores firmam o que sabem ao ajudar.",
   },
   {
     icon: "beads",
@@ -123,8 +123,8 @@ export const Method = () => (
   </section>
 );
 
-const RULER_MIN = 1;
-const RULER_MAX = 10;
+const RULER_MIN = 0;
+const RULER_MAX = 9;
 const pct = (age: number) => ((age - RULER_MIN) / (RULER_MAX - RULER_MIN)) * 100;
 
 export const Groups = () => (
@@ -132,13 +132,13 @@ export const Groups = () => (
     <Container>
       <SectionTitle
         id="turmas"
-        title="Três turmas, cada uma com três idades"
-        lead="A criança fica no mesmo ambiente por cerca de três anos. Chega como a menor, vira a do meio e termina como a que ajuda os novos."
+        title="Quatro ambientes, do bebê aos 9 anos"
+        lead="Cada ambiente acompanha uma fase do desenvolvimento. A criança fica nele por todo o ciclo: chega como a menor e termina como a que ajuda os novos."
       />
 
       {/* Régua de idades, desenhada como as barras numéricas */}
       <figure className="mt-12">
-        <div className="relative" role="img" aria-label="Régua de idades: Comunidade Infantil de 1 ano e meio a 3 anos, Casa das Crianças de 3 a 6 anos, Ensino Fundamental I de 6 a 10 anos.">
+        <div className="relative" role="img" aria-label={`Régua de idades: ${groups.map(({ name, ages }) => `${name}, ${ages.toLowerCase()}`).join("; ")}.`}>
           <div className="space-y-5">
             {groups.map((group, row) => (
               <div key={group.id} className="relative h-12">
@@ -179,7 +179,7 @@ export const Groups = () => (
         <figcaption className="text-[14px] text-ink-soft">Idade em anos</figcaption>
       </figure>
 
-      <ul className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+      <ul className="mt-14 grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
         {groups.map((group) => (
           <li key={group.id} className="flex flex-col">
             <h3 className="display text-[26px] font-[620]">{group.name}</h3>

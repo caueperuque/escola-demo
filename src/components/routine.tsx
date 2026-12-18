@@ -19,7 +19,7 @@ export const Routine = () => {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 id="rotina-titulo" className="display text-[34px] sm:text-[44px]">
-            Um dia na Casa das Crianças
+            Um dia no Infantile
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-ink-soft sm:text-[19px]">
             O coração do dia é o ciclo de trabalho: três horas seguidas para a criança se concentrar sem ser

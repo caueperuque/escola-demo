@@ -41,36 +41,63 @@ export const school = {
 
 export const groups: Group[] = [
   {
-    id: "comunidade-infantil",
-    name: "Comunidade Infantil",
+    id: "materna",
+    name: "Materna",
+    ages: "Primeiros meses a 1 ano e meio",
+    from: 0,
+    to: 1.5,
+    summary:
+      "Um ambiente calmo para o bebê se mover livre no chão, descobrir o próprio corpo e criar vínculo com poucas educadoras de referência.",
+    highlights: [
+      "Até 8 bebês com três educadoras",
+      "Rotina de sono e alimentação combinada com a família",
+      "Espaço no chão com espelho, barra de apoio e móbiles",
+    ],
+    periods: "Manhã, tarde ou integral",
+  },
+  {
+    id: "nido",
+    name: "Nido",
     ages: "1 ano e meio a 3 anos",
     from: 1.5,
     to: 3,
     summary:
-      "Os primeiros passos longe de casa: comer sozinho, se vestir, guardar o que usou e conversar com outras crianças.",
-    highlights: ["Até 12 crianças com duas educadoras", "Adaptação gradual, com a família por perto", "Desfralde no tempo de cada criança"],
+      "Nido é ninho, em italiano. Os primeiros passos de autonomia: comer sozinho, se vestir, guardar o que usou e conversar com outras crianças.",
+    highlights: [
+      "Até 12 crianças com duas educadoras",
+      "Adaptação gradual, com a família por perto",
+      "Desfralde no tempo de cada criança",
+    ],
     periods: "Manhã, tarde ou integral",
   },
   {
-    id: "casa-das-criancas",
-    name: "Casa das Crianças",
+    id: "infantile",
+    name: "Infantile",
     ages: "3 a 6 anos",
     from: 3,
     to: 6,
     summary:
       "Vida prática, materiais sensoriais, linguagem e matemática concreta. As letras e os números chegam pelas mãos antes de chegar ao papel.",
-    highlights: ["Até 24 crianças com duas educadoras", "Idades misturadas: os maiores ajudam os menores", "Alfabetização com letras de lixa e alfabeto móvel"],
+    highlights: [
+      "Até 24 crianças com duas educadoras",
+      "Idades misturadas: os maiores ajudam os menores",
+      "Alfabetização com letras de lixa e alfabeto móvel",
+    ],
     periods: "Manhã, tarde ou integral",
   },
   {
-    id: "fundamental",
-    name: "Ensino Fundamental I",
-    ages: "6 a 10 anos (1º ao 5º ano)",
+    id: "elementar",
+    name: "Elementar",
+    ages: "6 a 9 anos",
     from: 6,
-    to: 10,
+    to: 9,
     summary:
       "A curiosidade vira pesquisa. As crianças estudam ciências, história e geografia a partir de grandes histórias e projetos, cumprindo a BNCC.",
-    highlights: ["Até 24 crianças com duas educadoras", "Plano de trabalho semanal combinado com cada aluno", "Relatórios de acompanhamento em vez de notas"],
+    highlights: [
+      "Até 24 crianças com duas educadoras",
+      "Plano de trabalho semanal combinado com cada aluno",
+      "Relatórios de acompanhamento em vez de notas",
+    ],
     periods: "Manhã ou integral",
   },
 ];

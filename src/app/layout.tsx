@@ -14,7 +14,7 @@ const siteUrl =
 
 const title = `${school.name} · ${school.kind} em ${school.city}`;
 const description =
-  "Educação infantil e fundamental I com o método Montessori. Turmas pequenas, ambientes preparados e período integral. Agende uma visita.";
+  "Do berçário aos 9 anos com o método Montessori. Turmas pequenas, ambientes preparados e período integral. Agende uma visita.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

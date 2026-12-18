@@ -21,7 +21,7 @@ const buildMessage = ({ name, age, period, notes }: VisitForm) => {
     "Olá! Gostaria de agendar uma visita à escola.",
     "",
     `Nome: ${name.trim()}`,
-    group ? `Idade da criança: ${group.ages} (${group.name})` : "",
+    group ? `Idade da criança: ${group.ages.charAt(0).toLowerCase()}${group.ages.slice(1)} (${group.name})` : "",
     `Melhor período para visitar: ${period.toLowerCase()}`,
   ];
   if (notes.trim()) lines.push(`Observações: ${notes.trim()}`);
@@ -214,7 +214,7 @@ export const Visit = () => {
 
               <fieldset>
                 <legend className="text-[16px] font-semibold">Idade da criança</legend>
-                <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   {groups.map((group) => (
                     <Chip
                       key={group.id}
