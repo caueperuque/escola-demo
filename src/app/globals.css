@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --brand-* vem de src/data/school.ts, aplicado no <html> pelo layout. */
+:root {
+  --page: #ffffff;
+  /* Faixas alternadas: verde bem claro, como o feltro das bandejas de material. */
+  --wash: #eef4ee;
+  --surface: #ffffff;
+  --ink: #15241c;
+  --ink-soft: #4b5b52;
+  --line: #d3ddd5;
+  --field: #7d8c83;
+  --accent: var(--brand-light);
+  --accent-ink: var(--brand-on-light);
+  /* Cores dos materiais Montessori, usadas só nas ilustrações e na régua de idades. */
+  --pink: #eaa3ae;
+  --pink-deep: #d27f8d;
+  --pink-light: #f6cbd2;
+  --rod-red: #c0392b;
+  --rod-blue: #2b5ca3;
+  --bead: #d9a21b;
+  --wood: #c99a62;
+  --wood-deep: #a67a45;
+  --leaf: #4f8f5f;
+  --bar: rgba(255, 255, 255, 0.88);
+}
+
+.dark {
+  --page: #0e1713;
+  --wash: #14201a;
+  --surface: #1a2821;
+  --ink: #edf3ee;
+  --ink-soft: #a9b8ae;
+  --line: #2c3c33;
+  --field: #6f8277;
+  --accent: var(--brand-dark);
+  --accent-ink: var(--brand-on-dark);
+  --pink: #e59aa6;
+  --pink-deep: #c47482;
+  --pink-light: #f0b9c2;
+  --rod-red: #ec7262;
+  --rod-blue: #6a95dd;
+  --bead: #e2b13a;
+  --wood: #b98b55;
+  --wood-deep: #8f6a3d;
+  --leaf: #6aab7a;
+  --bar: rgba(14, 23, 19, 0.86);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-wash: var(--wash);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-pink: var(--pink);
+  --color-rod-red: var(--rod-red);
+  --color-rod-blue: var(--rod-blue);
+  --color-bead: var(--bead);
+  --color-wood: var(--wood);
+  --color-leaf: var(--leaf);
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Altura do cabeçalho fixo + respiro: o título da seção não fica escondido. */
+  scroll-padding-top: 5.5rem;
+  overscroll-behavior-y: none;
+  scrollbar-gutter: stable;
+  background: var(--page);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.bar {
+  background: var(--bar);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+}
+
+/* Foco visível em tudo, dentro da camada base para os utilitários do Tailwind poderem ajustar. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* A torre rosa se monta uma vez ao abrir a página. */
+@keyframes stack-in {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stack-cube {
+  animation: stack-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .stack-cube {
+    animation: none;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
