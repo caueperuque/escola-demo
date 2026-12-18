@@ -30,9 +30,14 @@ export const SiteFooter = () => (
           </a>
           . Os pedidos de visita de teste chegam no WhatsApp da BM Softwares, não em uma escola.
         </p>
-        <a href="#inicio" className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4">
-          Voltar ao topo
-        </a>
+        <div className="flex flex-wrap gap-x-6 md:justify-end">
+          <a href={school.familyPortalUrl} className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4">
+            Área da família
+          </a>
+          <a href="#inicio" className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4">
+            Voltar ao topo
+          </a>
+        </div>
       </div>
     </div>
   </footer>

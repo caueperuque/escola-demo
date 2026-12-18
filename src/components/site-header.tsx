@@ -1,6 +1,7 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { school } from "@/data/school";
 import { LogoMark } from "./illustrations";
@@ -11,6 +12,7 @@ export const sections = [
   { id: "turmas", label: "Turmas" },
   { id: "rotina", label: "Rotina" },
   { id: "espaco", label: "Espaço" },
+  { id: "familia", label: "Família" },
   { id: "duvidas", label: "Dúvidas" },
 ];
 
@@ -73,6 +75,13 @@ export const SiteHeader = () => {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 lg:ml-2">
+          <Link
+            href={school.familyPortalUrl}
+            className="hidden h-11 items-center gap-1 rounded-full px-3 text-[15px] font-medium text-ink-soft transition-colors hover:bg-wash hover:text-ink xl:flex"
+          >
+            Área da família
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
           <ThemeToggle />
           <a
             href="#visita"
@@ -114,6 +123,14 @@ export const SiteHeader = () => {
               </li>
             ))}
           </ul>
+          <Link
+            href={school.familyPortalUrl}
+            onClick={() => setOpen(false)}
+            className="flex h-12 items-center gap-1 rounded-xl px-3 text-[17px] font-medium text-ink-soft hover:bg-wash"
+          >
+            Área da família
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
           <a
             href="#visita"
             onClick={() => setOpen(false)}

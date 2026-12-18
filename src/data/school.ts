@@ -31,6 +31,11 @@ export const school = {
   instagram: "escolajatoba",
   visitHours: "Visitas de segunda a sexta, das 8h às 11h e das 14h às 16h",
   officeHours: "Secretaria de segunda a sexta, das 7h às 18h",
+  /** Ano letivo das matrículas abertas e data de corte que a escola usa para encaixar a criança no ambiente. */
+  enrollmentYear: 2027,
+  cutoff: { day: 31, month: 3 },
+  /** Portal ou agenda que as famílias já usam. Na demonstração, uma página explica o que entra ali. */
+  familyPortalUrl: "/area-da-familia",
   brand: {
     light: "#2e6b4f",
     dark: "#86c9a4",

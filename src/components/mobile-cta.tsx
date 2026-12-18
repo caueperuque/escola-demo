@@ -1,38 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCtaVisible } from "@/lib/use-cta-visible";
 
 /**
  * Barra de "Agendar uma visita" no pé da tela do celular (abaixo de 640 px, onde o cabeçalho não tem o botão).
  * Aparece depois que o botão do topo sai da tela e some quando a seção de visita chega,
- * para não cobrir o formulário nem o rodapé. Calculado pela posição de rolagem, sem IntersectionObserver.
+ * para não cobrir o formulário nem o rodapé.
  */
 export const MobileCta = () => {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const heroCta = document.getElementById("cta-topo");
-      const visit = document.getElementById("visita");
-      if (!heroCta || !visit) return;
-      const passedHero = heroCta.getBoundingClientRect().bottom < 0;
-      const reachedVisit = visit.getBoundingClientRect().top < window.innerHeight;
-      setVisible(passedHero && !reachedVisit);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+  const visible = useCtaVisible();
 
   return (
     <div

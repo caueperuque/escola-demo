@@ -1,9 +1,10 @@
 "use client";
 
 import { AtSign, Check, Clock, MapPin, MessageCircle } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
-import { useForm, type UseFormRegisterReturn } from "react-hook-form";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useForm, useWatch, type UseFormRegisterReturn } from "react-hook-form";
 import { buildWhatsAppUrl, groups, school } from "@/data/school";
+import { getServerVisitIntent, getVisitIntent, subscribeVisitIntent } from "@/lib/visit-intent";
 
 type VisitForm = {
   name: string;
@@ -14,7 +15,7 @@ type VisitForm = {
 
 const periods = ["Manhã", "Tarde"];
 
-const buildMessage = ({ name, age, period, notes }: VisitForm) => {
+const buildMessage = ({ name, age, period, notes }: VisitForm, birth?: string) => {
   const group = groups.find(({ id }) => id === age);
   const lines = [
     `*Visita · ${school.name}*`,
@@ -22,6 +23,7 @@ const buildMessage = ({ name, age, period, notes }: VisitForm) => {
     "",
     `Nome: ${name.trim()}`,
     group ? `Idade da criança: ${group.ages.charAt(0).toLowerCase()}${group.ages.slice(1)} (${group.name})` : "",
+    birth && group ? `Data de nascimento: ${birth} (em ${school.enrollmentYear}, ${group.name})` : "",
     `Melhor período para visitar: ${period.toLowerCase()}`,
   ];
   if (notes.trim()) lines.push(`Observações: ${notes.trim()}`);
@@ -70,14 +72,25 @@ export const Visit = () => {
     register,
     handleSubmit,
     setFocus,
+    setValue,
+    control,
     formState: { errors },
   } = useForm<VisitForm>({
     mode: "onTouched",
     defaultValues: { name: "", age: "", period: "", notes: "" },
   });
 
+  // Vindo do "Descubra o ambiente": marca a idade e guarda a data de nascimento para a mensagem.
+  const intent = useSyncExternalStore(subscribeVisitIntent, getVisitIntent, getServerVisitIntent);
+  useEffect(() => {
+    if (intent) setValue("age", intent.groupId, { shouldValidate: true });
+  }, [intent, setValue]);
+  const age = useWatch({ control, name: "age" });
+  const birth = intent && intent.groupId === age ? intent.birth : undefined;
+  const birthGroup = groups.find(({ id }) => id === age);
+
   const onSubmit = (data: VisitForm) => {
-    const url = buildWhatsAppUrl(buildMessage(data));
+    const url = buildWhatsAppUrl(buildMessage(data, birth));
     setSentUrl(url);
     setFocusTarget("done");
     window.open(url, "_blank", "noopener");
@@ -227,6 +240,12 @@ export const Visit = () => {
                     />
                   ))}
                 </div>
+                {birth && birthGroup && (
+                  <p className="mt-2 text-[15px] text-ink-soft">
+                    Pela data de nascimento ({birth}), em {school.enrollmentYear} a criança vai para o ambiente{" "}
+                    {birthGroup.name}.
+                  </p>
+                )}
                 {errors.age && (
                   <p id={err("age")} className={fieldError}>
                     {errors.age.message}

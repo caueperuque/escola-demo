@@ -1,9 +1,10 @@
 import { MobileCta } from "@/components/mobile-cta";
 import { Routine } from "@/components/routine";
-import { Groups, Hero, Method, Questions, Spaces } from "@/components/sections";
+import { Family, Groups, Hero, Method, Questions, Spaces } from "@/components/sections";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Visit } from "@/components/visit";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 
 export default function Home() {
   return (
@@ -21,11 +22,13 @@ export default function Home() {
         <Groups />
         <Routine />
         <Spaces />
+        <Family />
         <Questions />
         <Visit />
       </main>
       <SiteFooter />
       <MobileCta />
+      <WhatsAppFloat />
     </>
   );
 }

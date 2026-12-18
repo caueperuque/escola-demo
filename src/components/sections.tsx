@@ -1,5 +1,6 @@
-import { ChevronDown, MapPin } from "lucide-react";
+import { CalendarDays, ChevronDown, Eye, MapPin, MessagesSquare, UsersRound } from "lucide-react";
 import { groups, questions, school } from "@/data/school";
+import { Finder } from "./finder";
 import { HeroScene, PillarIcon, SpaceScene, type SceneKind } from "./illustrations";
 
 const Container = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
@@ -19,6 +20,13 @@ export const Hero = () => (
   <section id="inicio" aria-labelledby="inicio-titulo" className="overflow-hidden">
     <Container className="grid items-center gap-6 pb-14 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-16">
       <div className="lg:col-span-7">
+        <a
+          href="#visita"
+          className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-wash px-4 text-[15px] font-semibold text-accent transition-colors hover:bg-line/60"
+        >
+          <span className="size-2 rounded-full bg-leaf" aria-hidden="true" />
+          Matrículas {school.enrollmentYear} abertas
+        </a>
         <p className="flex items-center gap-1.5 text-[15px] font-medium text-ink-soft">
           <MapPin className="size-4 shrink-0" aria-hidden="true" />
           {school.kind} em {school.city}
@@ -199,15 +207,16 @@ export const Groups = () => (
           </li>
         ))}
       </ul>
+      <Finder />
     </Container>
   </section>
 );
 
-const spaces: { kind: SceneKind; title: string; text: string }[] = [
-  { kind: "pratica", title: "Vida prática", text: "Jarras, panos e utensílios de verdade, no tamanho da criança." },
-  { kind: "leitura", title: "Cantinho de leitura", text: "Livros de frente para a criança escolher pela capa." },
-  { kind: "horta", title: "Horta e área externa", text: "Canteiros que as turmas plantam, regam e colhem." },
-  { kind: "atelie", title: "Ateliê", text: "Cavalete, tinta e argila sempre disponíveis." },
+const spaces: { kind: SceneKind; title: string; text: string; stat: string }[] = [
+  { kind: "pratica", title: "Vida prática", text: "Jarras, panos e utensílios de verdade, no tamanho da criança.", stat: "4 salas preparadas" },
+  { kind: "leitura", title: "Cantinho de leitura", text: "Livros de frente para a criança escolher pela capa.", stat: "1.200 livros" },
+  { kind: "horta", title: "Horta e área externa", text: "Canteiros que as turmas plantam, regam e colhem.", stat: "800 m² ao ar livre" },
+  { kind: "atelie", title: "Ateliê", text: "Cavalete, tinta e argila sempre disponíveis.", stat: "Aberto todos os dias" },
 ];
 
 export const Spaces = () => (
@@ -219,25 +228,74 @@ export const Spaces = () => (
         lead="Cada sala tem áreas de linguagem, matemática, vida prática e sensorial. Fora delas, horta, parque e ateliê."
       />
       <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {spaces.map(({ kind, title, text }) => (
+        {spaces.map(({ kind, title, text, stat }) => (
           <li key={kind}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
               <SpaceScene kind={kind} />
             </div>
-            <h3 className="mt-4 text-[18px] font-semibold">{title}</h3>
+            <p className="mt-4 text-[14px] font-semibold text-accent">{stat}</p>
+            <h3 className="mt-1 text-[18px] font-semibold">{title}</h3>
             <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{text}</p>
           </li>
         ))}
       </ul>
       <p className="mt-10 text-[14px] text-ink-soft">
-        Ilustrações da demonstração. No site da escola, entram as fotos dos ambientes.
+        Ilustrações e números da demonstração. No site da escola, entram as fotos e os dados reais dos ambientes.
       </p>
     </Container>
   </section>
 );
 
+const familyWays = [
+  {
+    icon: UsersRound,
+    title: "Reuniões individuais",
+    text: "Duas por ano com a educadora de referência, além do relatório de acompanhamento a cada semestre.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Encontros de famílias",
+    text: "Uma vez por mês, conversas com a coordenação sobre desenvolvimento infantil e o método em casa.",
+  },
+  {
+    icon: Eye,
+    title: "Manhãs de observação",
+    text: "A família pode assistir, sem interferir, a um ciclo de trabalho e ver o ambiente funcionando.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Canal direto",
+    text: "Recados pela agenda digital e resposta da secretaria no mesmo dia útil.",
+  },
+];
+
+export const Family = () => (
+  <section id="familia" aria-labelledby="familia-titulo" className="py-16 sm:py-24">
+    <Container className="grid gap-10 lg:grid-cols-12">
+      <div className="lg:col-span-5">
+        <SectionTitle
+          id="familia"
+          title="A família faz parte da escola"
+          lead="Quando casa e escola falam a mesma língua, a criança ganha. Por isso a família participa, e não só acompanha."
+        />
+      </div>
+      <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">
+        {familyWays.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="border-t border-line py-7">
+            <span className="flex size-11 items-center justify-center rounded-full bg-wash text-accent">
+              <Icon className="size-5" aria-hidden="true" />
+            </span>
+            <h3 className="mt-4 text-[20px] font-semibold">{title}</h3>
+            <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </section>
+);
+
 export const Questions = () => (
-  <section id="duvidas" aria-labelledby="duvidas-titulo" className="py-16 sm:py-24">
+  <section id="duvidas" aria-labelledby="duvidas-titulo" className="border-t border-line py-16 sm:py-24">
     <Container className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <SectionTitle id="duvidas" title="Dúvidas das famílias" lead="Não achou a sua? Pergunte na visita ou pelo WhatsApp." />
